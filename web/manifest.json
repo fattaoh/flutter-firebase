@@ -1,11 +1,11 @@
 {
-    "name": "auth",
-    "short_name": "auth",
+    "name": "Auth Workspace",
+    "short_name": "Workspace",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#171A2B",
+    "theme_color": "#6C63FF",
+    "description": "Workspace aman untuk catatan dan aktivitas harian Anda.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

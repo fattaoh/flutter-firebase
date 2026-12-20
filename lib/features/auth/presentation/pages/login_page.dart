@@ -120,138 +120,228 @@ class _LoginPageState extends State<LoginPage> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-
-    return Scaffold(
-      body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 420),
-              child: Form(
-                key: _formKey,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Icon(
-                      Icons.lock_outline_rounded,
-                      size: 64,
-                      color: theme.colorScheme.primary,
-                    ),
-                    const SizedBox(height: 16),
-                    Text(
-                      'Selamat Datang',
-                      style: theme.textTheme.headlineMedium?.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
-                      textAlign: TextAlign.center,
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      'Silakan masuk menggunakan email dan password Anda',
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        color: theme.colorScheme.onSurfaceVariant,
-                      ),
-                      textAlign: TextAlign.center,
-                    ),
-                    const SizedBox(height: 32),
-                    AuthTextField(
-                      controller: _emailController,
-                      label: 'Email',
-                      hint: 'nama@email.com',
-                      prefixIcon: Icons.email_outlined,
-                      keyboardType: TextInputType.emailAddress,
-                      textInputAction: TextInputAction.next,
-                      validator: Validators.email,
-                    ),
-                    const SizedBox(height: 16),
-                    AuthTextField(
-                      controller: _passwordController,
-                      label: 'Password',
-                      hint: 'Minimal 6 karakter',
-                      prefixIcon: Icons.lock_outlined,
-                      obscureText: _obscurePassword,
-                      textInputAction: TextInputAction.done,
-                      validator: Validators.password,
-                      onFieldSubmitted: (_) => _submit(),
-                      suffixIcon: IconButton(
-                        onPressed: () {
-                          setState(() => _obscurePassword = !_obscurePassword);
-                        },
-                        icon: Icon(
-                          _obscurePassword
-                              ? Icons.visibility_outlined
-                              : Icons.visibility_off_outlined,
-                        ),
-                      ),
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Expanded(
-                          child: CheckboxListTile(
-                            value: _saveLogin,
-                            onChanged: _isLoading
-                                ? null
-                                : (value) {
-                                    setState(
-                                      () => _saveLogin = value ?? false,
-                                    );
-                                  },
-                            title: const Text('Simpan login'),
-                            controlAffinity: ListTileControlAffinity.leading,
-                            contentPadding: EdgeInsets.zero,
-                            dense: true,
-                          ),
-                        ),
-                        TextButton(
-                          onPressed: _isLoading ? null : _resetPassword,
-                          child: const Text('Lupa password?'),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 8),
-                    FilledButton(
-                      onPressed: _isLoading ? null : _submit,
-                      style: FilledButton.styleFrom(
-                        padding: const EdgeInsets.symmetric(vertical: 16),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                      ),
-                      child: _isLoading
-                          ? const SizedBox(
-                              height: 20,
-                              width: 20,
-                              child: CircularProgressIndicator(strokeWidth: 2),
-                            )
-                          : const Text('Masuk'),
-                    ),
-                    const SizedBox(height: 16),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        const Text('Belum punya akun?'),
-                        TextButton(
-                          onPressed: _isLoading
-                              ? null
-                              : () {
-                                  Navigator.of(context).push(
-                                    MaterialPageRoute<void>(
-                                      builder: (_) => const RegisterPage(),
-                                    ),
-                                  );
-                                },
-                          child: const Text('Daftar'),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
+    final form = Form(
+      key: _formKey,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            'Selamat Datang',
+            style: theme.textTheme.headlineMedium?.copyWith(
+              color: const Color(0xFF171A2B),
+              fontWeight: FontWeight.w800,
+              letterSpacing: -0.8,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            'Masuk untuk melanjutkan ke workspace Anda',
+            style: theme.textTheme.bodyLarge?.copyWith(
+              color: const Color(0xFF74778A),
+            ),
+          ),
+          const SizedBox(height: 32),
+          AuthTextField(
+            controller: _emailController,
+            label: 'Email',
+            hint: 'nama@email.com',
+            prefixIcon: Icons.email_outlined,
+            keyboardType: TextInputType.emailAddress,
+            textInputAction: TextInputAction.next,
+            validator: Validators.email,
+          ),
+          const SizedBox(height: 16),
+          AuthTextField(
+            controller: _passwordController,
+            label: 'Password',
+            hint: 'Minimal 6 karakter',
+            prefixIcon: Icons.lock_outlined,
+            obscureText: _obscurePassword,
+            textInputAction: TextInputAction.done,
+            validator: Validators.password,
+            onFieldSubmitted: (_) => _submit(),
+            suffixIcon: IconButton(
+              onPressed: () =>
+                  setState(() => _obscurePassword = !_obscurePassword),
+              icon: Icon(
+                _obscurePassword
+                    ? Icons.visibility_outlined
+                    : Icons.visibility_off_outlined,
               ),
             ),
           ),
-        ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Expanded(
+                child: CheckboxListTile(
+                  value: _saveLogin,
+                  onChanged: _isLoading
+                      ? null
+                      : (value) =>
+                          setState(() => _saveLogin = value ?? false),
+                  title: const Text('Simpan login'),
+                  controlAffinity: ListTileControlAffinity.leading,
+                  contentPadding: EdgeInsets.zero,
+                  dense: true,
+                ),
+              ),
+              TextButton(
+                onPressed: _isLoading ? null : _resetPassword,
+                child: const Text('Lupa password?'),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          FilledButton(
+            onPressed: _isLoading ? null : _submit,
+            style: FilledButton.styleFrom(
+              minimumSize: const Size.fromHeight(52),
+              backgroundColor: const Color(0xFF6C63FF),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(14),
+              ),
+            ),
+            child: _isLoading
+                ? const SizedBox(
+                    height: 20,
+                    width: 20,
+                    child: CircularProgressIndicator(
+                      strokeWidth: 2,
+                      color: Colors.white,
+                    ),
+                  )
+                : const Text(
+                    'Masuk',
+                    style: TextStyle(fontWeight: FontWeight.w700),
+                  ),
+          ),
+          const SizedBox(height: 16),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const Text('Belum punya akun?'),
+              TextButton(
+                onPressed: _isLoading
+                    ? null
+                    : () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => const RegisterPage(),
+                          ),
+                        ),
+                child: const Text('Daftar'),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+
+    return Scaffold(
+      backgroundColor: const Color(0xFFF7F8FC),
+      body: LayoutBuilder(
+        builder: (context, constraints) {
+          final isDesktop = constraints.maxWidth >= 850;
+          final panel = ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 430),
+            child: form,
+          );
+          if (!isDesktop) {
+            return SafeArea(
+              child: Center(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.all(24),
+                  child: panel,
+                ),
+              ),
+            );
+          }
+          return Row(
+            children: [
+              Expanded(
+                child: Container(
+                  margin: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(
+                    gradient: const LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [Color(0xFF171A2B), Color(0xFF292D4D)],
+                    ),
+                    borderRadius: BorderRadius.circular(28),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.all(56),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 14,
+                            vertical: 10,
+                          ),
+                          decoration: BoxDecoration(
+                            color: Colors.white.withValues(alpha: 0.1),
+                            borderRadius: BorderRadius.circular(30),
+                          ),
+                          child: const Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(
+                                Icons.bolt_rounded,
+                                color: Color(0xFFAAA6FF),
+                                size: 18,
+                              ),
+                              SizedBox(width: 8),
+                              Text(
+                                'Nexus Workspace',
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const Spacer(),
+                        const Text(
+                          'Atur ide dan catatan\njadi lebih terstruktur.',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 42,
+                            height: 1.12,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: -1.5,
+                          ),
+                        ),
+                        const SizedBox(height: 18),
+                        Text(
+                          'Satu tempat aman untuk menyimpan, mengelola,\ndan melanjutkan pekerjaan Anda.',
+                          style: TextStyle(
+                            color: Colors.white.withValues(alpha: 0.72),
+                            fontSize: 16,
+                            height: 1.6,
+                          ),
+                        ),
+                        const Spacer(),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              Expanded(
+                child: Center(
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 48,
+                      vertical: 32,
+                    ),
+                    child: panel,
+                  ),
+                ),
+              ),
+            ],
+          );
+        },
       ),
     );
   }

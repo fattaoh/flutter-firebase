@@ -31,61 +31,125 @@ class HomeDashboard extends StatelessWidget {
         : (user.email ?? 'Pengguna');
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Beranda')),
+      appBar: AppBar(
+        title: const Text(
+          'Beranda',
+          style: TextStyle(fontWeight: FontWeight.w700),
+        ),
+      ),
       body: ListView(
-        padding: const EdgeInsets.all(24),
+        padding: const EdgeInsets.fromLTRB(24, 12, 24, 24),
         children: [
-          Text(
-            'Halo, $greetingName',
-            style: theme.textTheme.headlineSmall?.copyWith(
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-          const SizedBox(height: 6),
-          Text(
-            'Selamat datang di aplikasi Anda.',
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
-            ),
-          ),
-          const SizedBox(height: 24),
-          // Kartu ringkasan jumlah catatan yang tersinkronisasi real-time dari Firestore.
-          StreamBuilder<List<NoteItem>>(
-            stream: noteService.watchNotes(user.uid),
-            builder: (context, snapshot) {
-              final count = snapshot.data?.length ?? 0;
-              return Card(
-                child: ListTile(
-                  leading: CircleAvatar(
-                    backgroundColor: theme.colorScheme.primaryContainer,
-                    child: Icon(
-                      Icons.note_alt_outlined,
-                      color: theme.colorScheme.onPrimaryContainer,
+          Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 900),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(28),
+                    decoration: BoxDecoration(
+                      gradient: const LinearGradient(
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                        colors: [Color(0xFF171A2B), Color(0xFF353A63)],
+                      ),
+                      borderRadius: BorderRadius.circular(24),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Halo, $greetingName',
+                          style: theme.textTheme.headlineSmall?.copyWith(
+                            color: Colors.white,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          'Semua catatan dan aktivitas Anda, dalam satu ruang.',
+                          style: theme.textTheme.bodyLarge?.copyWith(
+                            color: Colors.white.withValues(alpha: 0.72),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-                  title: const Text('Total Catatan'),
-                  subtitle: Text('$count catatan tersimpan di Firestore'),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () => onNavigateToTab(1),
-                ),
-              );
-            },
-          ),
-          const SizedBox(height: 12),
-          // Kartu pintasan menuju tab Profil Akun.
-          Card(
-            child: ListTile(
-              leading: CircleAvatar(
-                backgroundColor: theme.colorScheme.secondaryContainer,
-                child: Icon(
-                  Icons.person_outline,
-                  color: theme.colorScheme.onSecondaryContainer,
-                ),
+                  const SizedBox(height: 20),
+                  Text(
+                    'Ringkasan',
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  StreamBuilder<List<NoteItem>>(
+                    stream: noteService.watchNotes(user.uid),
+                    builder: (context, snapshot) {
+                      final count = snapshot.data?.length ?? 0;
+                      return Card(
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(20),
+                          side: const BorderSide(color: Color(0xFFECEEF5)),
+                        ),
+                        child: ListTile(
+                          contentPadding: const EdgeInsets.all(18),
+                          leading: Container(
+                            width: 48,
+                            height: 48,
+                            decoration: BoxDecoration(
+                              color: const Color(0xFFEAE9FF),
+                              borderRadius: BorderRadius.circular(14),
+                            ),
+                            child: const Icon(
+                              Icons.note_alt_rounded,
+                              color: Color(0xFF6C63FF),
+                            ),
+                          ),
+                          title: const Text(
+                            'Total Catatan',
+                            style: TextStyle(fontWeight: FontWeight.w700),
+                          ),
+                          subtitle: Text('$count catatan tersimpan'),
+                          trailing: const Icon(Icons.chevron_right_rounded),
+                          onTap: () => onNavigateToTab(1),
+                        ),
+                      );
+                    },
+                  ),
+                  const SizedBox(height: 12),
+                  Card(
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(20),
+                      side: const BorderSide(color: Color(0xFFECEEF5)),
+                    ),
+                    child: ListTile(
+                      contentPadding: const EdgeInsets.all(18),
+                      leading: Container(
+                        width: 48,
+                        height: 48,
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFE9F7F2),
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                        child: const Icon(
+                          Icons.person_outline_rounded,
+                          color: Color(0xFF228866),
+                        ),
+                      ),
+                      title: const Text(
+                        'Profil Akun',
+                        style: TextStyle(fontWeight: FontWeight.w700),
+                      ),
+                      subtitle: Text(user.email ?? 'Lihat detail akun'),
+                      trailing: const Icon(Icons.chevron_right_rounded),
+                      onTap: () => onNavigateToTab(2),
+                    ),
+                  ),
+                ],
               ),
-              title: const Text('Profil Akun'),
-              subtitle: Text(user.email ?? 'Lihat detail akun'),
-              trailing: const Icon(Icons.chevron_right),
-              onTap: () => onNavigateToTab(2),
             ),
           ),
         ],
